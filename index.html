@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Đoán Số của TienTPM</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .box { background: rgba(255, 255, 255, 0.1); padding: 40px; border-radius: 20px; backdrop-filter: blur(10px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.2); }
+        h1 { margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        input { padding: 12px; font-size: 18px; border-radius: 8px; border: none; width: 80px; text-align: center; outline: none; }
+        button { padding: 12px 25px; font-size: 18px; background: #ff9f43; color: white; border: none; border-radius: 8px; cursor: pointer; margin-left: 10px; transition: 0.3s; }
+        button:hover { background: #ee5253; transform: scale(1.05); }
+        #result { margin-top: 25px; font-size: 20px; font-weight: bold; min-height: 1.5em; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🎯 Đoán Số May Mắn</h1>
+        <p>Máy tính đã nghĩ một số từ 1 đến 100...</p>
+        <input type="number" id="guess" placeholder="???">
+        <button onclick="check()">Đoán ngay!</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const target = Math.floor(Math.random() * 100) + 1;
+        let count = 0;
+        function check() {
+            const val = document.getElementById('guess').value;
+            const res = document.getElementById('result');
+            if(!val) return;
+            count++;
+            if(val == target) {
+                res.innerHTML = `🎉 ĐÚNG RỒI! Số đó là ${target}. <br> Bạn mất ${count} lượt đoán.`;
+                res.style.color = "#55efc4";
+            } else if (val < target) {
+                res.innerHTML = "⬆️ Lớn hơn một chút bạn ơi!";
+                res.style.color = "#fab1a0";
+            } else {
+                res.innerHTML = "⬇️ Nhỏ hơn một xíu!";
+                res.style.color = "#fab1a0";
+            }
+            document.getElementById('guess').value = "";
+        }
+    </script>
+</body>
+</html>
